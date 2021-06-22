@@ -8,7 +8,7 @@ These scripts are used to import data from csv to hdf5. The data used in officia
 
 ### ExeTera import
 
-ExeTera import is performed using ExeTera's `import` command, details of which can be found on the [ExeTera wiki](https://github.org/KCL-BMEIS/exetera.git)
+ExeTera import is performed using ExeTera's `import` command, details of which can be found on the [ExeTera wiki](https://github.com/kcl-bmeis/exetera.git)
 
 
 
