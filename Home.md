@@ -12,6 +12,14 @@ Importing is benchmarked on the `patients`, `assessments`, and `tests` tables.
 
 ExeTera import is performed using ExeTera's `import` command, details of which can be found on the [ExeTera wiki](https://github.com/kcl-bmeis/exetera.git).
 
+### PostgreSQL import
+
+The script `generate_sql_import_scripts.py` is used to generate sql files that can be run via `psql`. This script is run as follows:
+```
+python generate_sql_import_scripts.py <schema_filename> <table_name> <import_filename>
+```
+
+
 ### Pandas import
 
 Pandas import can be carried out using the `import_patients_pandas.py` script. Despite its name, it is used to import the three tables described above, as follows:
