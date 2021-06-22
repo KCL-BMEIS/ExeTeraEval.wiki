@@ -19,6 +19,11 @@ Pandas import can be carried out using the `import_patients_pandas.py` script. D
 python import_patients_pandas.py <csv_file_name> <hdf5_file_name>
 ```
 
+### Dask import
 
+Dask import is carried out using the `import_patients_dask.py` script. It is used as follows:
+```
+python import_patients_dask.py <csv_file_name> <hdf5_file_name>
+```
 
 
