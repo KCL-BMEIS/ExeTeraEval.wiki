@@ -53,3 +53,9 @@ python read_patients_pandas.py <imported hdf5 file> <column_count>
 ### Dask read
 
 Note, no dask read function was written in the end as Dask was unable to import either `patients` or `assessments`.
+
+### PostgreSQL read
+
+PostgreSQL read is performed by carrying out a standard `SELECT` statement with `\timing on` set
+
+## Join
