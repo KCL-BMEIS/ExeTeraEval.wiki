@@ -42,6 +42,7 @@ The reading scripts are used to measure the performance of reading specific colu
 Pandas reading is measured using `read_patients_exetera.py`. It is called as follows:
 ```
 python read_patients_exetera.py <imported hdf5 file> <column_count>
+```
 
 ### Pandas read
 
