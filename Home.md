@@ -59,4 +59,14 @@ Note, no dask read function was written in the end as Dask was unable to import 
 
 PostgreSQL read is performed by carrying out a standard `SELECT` statement with `\timing on` set
 
-## Join
+## Joins - Covid Symptom Study
+
+### ExeTera
+
+ExeTera joins are carried out by the following scripts:
+ * `exetera_join_p_a.py`: left join of assessments on the left and patients on the right
+ * `exetera_join_a_p.py`: left join of patients on the left and assessments on the right
+ * `exetera_join_p_t.py`: left_join of tests on the left and patients on the right
+ * `exetera_join_t_p.py`: left join of patients on the left and tests on the right
+
+These scripts don't take parameters and must be called separately.
