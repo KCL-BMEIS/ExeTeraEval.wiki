@@ -32,3 +32,24 @@ The script `generate_sql_import_scripts.py` is used to generate sql files that c
 ```
 python generate_sql_import_scripts.py <schema_filename> <table_name> <import_filename>
 ```
+
+## Reading scripts
+
+The reading scripts are used to measure the performance of reading specific columns from the imported Covid Symptom Study datasets
+
+### ExeTera read
+
+Pandas reading is measured using `read_patients_exetera.py`. It is called as follows:
+```
+python read_patients_exetera.py <imported hdf5 file> <column_count>
+
+### Pandas read
+
+Pandas reading is measured using `read_patients_pandas.py`. It is called as follows:
+```
+python read_patients_pandas.py <imported hdf5 file> <column_count>
+```
+
+### Dask read
+
+Note, no dask read function was written in the end as Dask was unable to import either `patients` or `assessments`.
