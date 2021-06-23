@@ -79,12 +79,17 @@ Pandas joins are carried out by the following scripts:
  * `execute_hdf_pandas_p_to_t_join_scenario.py`: left join of tests on the left and patients on the right
  * `execute_hdf_pandas_t_to_p_join_scenario.py`: left join of patients on the left and tests on the right
 
+Note, the way these scripts are currently organised, they are 
+
 These scripts take two arguments as parameters and are called as follows:
 ```
 # substitute in the appropriate script name
 python execute_hdf_pandas_*_to_*_join_scenario.py <left hdf5 file> <right hdf5 file>
 ```
 
+### Dask
+
+There are no Dask join scripts as Dask was unable to import the data to hdf5
 
 ### PostgreSQL
 
@@ -93,7 +98,7 @@ PostgreSQL joins are performed in `psql` with `\timing on`
 ```
 create table p_to_a as select patients_filt.year_of_birth, patients_filt.height_cm, patients_filt.weight_kg, assessments.patient_id from assessments left join patients_filt on patients_filt.id = assessments.patient_id;
 
-reate table a_to_p as select assessments.health_status, assessments.tested_covid_positive, assessments.temperature, patients_filt.id from patients_filt left join assessments on assessments.patient_id = patients_filt.id;
+create table a_to_p as select assessments.health_status, assessments.tested_covid_positive, assessments.temperature, patients_filt.id from patients_filt left join assessments on assessments.patient_id = patients_filt.id;
 
 create table p_to_t as select patients_filt.year_of_birth, patients_filt.height_cm, patients_filt.weight_kg, tests.patient_id from tests left join patients_filt on patients_filt.id = tests.patient_id;
 
