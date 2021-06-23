@@ -8,25 +8,25 @@ These scripts are used to import data from csv to hdf5. The data used in officia
 
 Importing is benchmarked on the `patients`, `assessments`, and `tests` tables.
 
-## ExeTera import
+### ExeTera import
 
 ExeTera import is performed using ExeTera's `import` command, details of which can be found on the [ExeTera wiki](https://github.com/kcl-bmeis/exetera.git).
 
-## Pandas import
+### Pandas import
 
 Pandas import can be carried out using the `import_patients_pandas.py` script. Despite its name, it is used to import the three tables described above, as follows:
 ```
 python import_patients_pandas.py <csv_file_name> <hdf5_file_name>
 ```
 
-## Dask import
+### Dask import
 
 Dask import is carried out using the `import_patients_dask.py` script. It is used as follows:
 ```
 python import_patients_dask.py <csv_file_name> <hdf5_file_name>
 ```
 
-## PostgreSQL import
+### PostgreSQL import
 
 The script `generate_sql_import_scripts.py` is used to generate sql files that can be run via `psql`. This script is run as follows:
 ```
@@ -37,31 +37,31 @@ python generate_sql_import_scripts.py <schema_filename> <table_name> <import_fil
 
 The reading scripts are used to measure the performance of reading specific columns from the imported Covid Symptom Study datasets
 
-## ExeTera read
+### ExeTera read
 
 Pandas reading is measured using `read_patients_exetera.py`. It is called as follows:
 ```
 python read_patients_exetera.py <imported hdf5 file> <column_count>
 ```
 
-## Pandas read
+### Pandas read
 
 Pandas reading is measured using `read_patients_pandas.py`. It is called as follows:
 ```
 python read_patients_pandas.py <imported hdf5 file> <column_count>
 ```
 
-## Dask read
+### Dask read
 
 Note, no dask read function was written in the end as Dask was unable to import either `patients` or `assessments`.
 
-## PostgreSQL read
+### PostgreSQL read
 
 PostgreSQL read is performed by carrying out a standard `SELECT` statement with `\timing on` set
 
 # Joins - Covid Symptom Study
 
-## ExeTera
+### ExeTera
 
 ExeTera joins are carried out by the following scripts:
  * `exetera_join_p_a.py`: left join of assessments on the left and patients on the right
@@ -87,11 +87,11 @@ These scripts take two arguments as parameters and are called as follows:
 python execute_hdf_pandas_*_to_*_join_scenario.py <left hdf5 file> <right hdf5 file>
 ```
 
-## Dask
+### Dask
 
 There are no Dask join scripts as Dask was unable to import the data to hdf5
 
-## PostgreSQL
+### PostgreSQL
 
 PostgreSQL joins are performed in `psql` with `\timing on`
 
@@ -110,7 +110,7 @@ create table t_to_p as select tests.country_code, tests.date_taken_specific, tes
 Artificial joins test the performance and scale performing the same join with different numbers of rows.
 For these scenarios, the left table contains a primary key that is a foreign key in the right table. As the tests are run, the right table is always given 10x the number of rows as the left table, and there are a mean of 10 instances of each primary key in the foreign key table.
 
-## ExeTera
+### ExeTera
 
 Tables are created as follows:
 ```
@@ -123,7 +123,7 @@ Tables are joined as follows:
 python execute_exetera_join_scenario.py <file_name>
 ```
 
-## Pandas
+### Pandas
 
 Tables are created as follows:
 ```
@@ -134,4 +134,19 @@ This creates two tables 'l_df_x.hdf5` and 'r_df_y.hdf5' where x and y are the le
 Tables are joined as follows:
 ```
 python execute_pandas_join_scenario.py <left_file_name> <right_file_name>
+```
+
+### Dask
+
+Tables are created as follows:
+```
+python create_dask_join_scenario <left_row_count> <right_row_count> <partition_size
+```
+Partition size is in rows. The row count is divided by the partition size to determine how many partitions a table has.
+
+This creates two tables 'd_l_df_x.hdf5` and 'd_r_df_y.hdf5' where x and y are the left and right row counts.
+
+Tables are joined as follows:
+```
+python execute_dask_join_scenario.py <left_file_name> <right_file_name>
 ```
