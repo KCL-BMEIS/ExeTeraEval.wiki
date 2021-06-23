@@ -70,3 +70,11 @@ ExeTera joins are carried out by the following scripts:
  * `exetera_join_t_p.py`: left join of patients on the left and tests on the right
 
 These scripts don't take parameters and must be called separately.
+
+### Pandas
+
+Pandas joins are carried out by the following scripts:
+ * `execute_hdf_pandas_p_to_a_join_scenario.py`: left join of assessments on the left and patients on the right
+ * `execute_hdf_pandas_a_to_p_join_scenario.py`: left join of patients on the left and assessments on the right
+ * `execute_hdf_pandas_p_to_t_join_scenario.py`: left join of tests on the left and patients on the right
+ * `execute_hdf_pandas_t_to_p_join_scenario.py`: left join of patients on the left and tests on the right
