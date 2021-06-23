@@ -84,3 +84,18 @@ These scripts take two arguments as parameters and are called as follows:
 # substitute in the appropriate script name
 python execute_hdf_pandas_*_to_*_join_scenario.py <left hdf5 file> <right hdf5 file>
 ```
+
+
+### PostgreSQL
+
+PostgreSQL joins are performed in `psql` with `\timing on`
+
+```
+create table p_to_a as select patients_filt.year_of_birth, patients_filt.height_cm, patients_filt.weight_kg, assessments.patient_id from assessments left join patients_filt on patients_filt.id = assessments.patient_id;
+
+reate table a_to_p as select assessments.health_status, assessments.tested_covid_positive, assessments.temperature, patients_filt.id from patients_filt left join assessments on assessments.patient_id = patients_filt.id;
+
+create table p_to_t as select patients_filt.year_of_birth, patients_filt.height_cm, patients_filt.weight_kg, tests.patient_id from tests left join patients_filt on patients_filt.id = tests.patient_id;
+
+create table t_to_p as select tests.country_code, tests.date_taken_specific, tests.result, patients_filt.id from patients_filt left join tests on tests.patient_id = patients_filt.id;
+```
