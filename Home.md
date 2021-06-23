@@ -78,3 +78,9 @@ Pandas joins are carried out by the following scripts:
  * `execute_hdf_pandas_a_to_p_join_scenario.py`: left join of patients on the left and assessments on the right
  * `execute_hdf_pandas_p_to_t_join_scenario.py`: left join of tests on the left and patients on the right
  * `execute_hdf_pandas_t_to_p_join_scenario.py`: left join of patients on the left and tests on the right
+
+These scripts take two arguments as parameters and are called as follows:
+```
+# substitute in the appropriate script name
+python execute_hdf_pandas_*_to_*_join_scenario.py <left hdf5 file> <right hdf5 file>
+```
