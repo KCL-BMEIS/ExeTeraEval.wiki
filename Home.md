@@ -140,7 +140,7 @@ python execute_pandas_join_scenario.py <left_file_name> <right_file_name>
 
 Tables are created as follows:
 ```
-python create_dask_join_scenario <left_row_count> <right_row_count> <partition_size
+python create_dask_join_scenario <left_row_count> <right_row_count> <partition_size>
 ```
 Partition size is in rows. The row count is divided by the partition size to determine how many partitions a table has.
 
@@ -150,3 +150,18 @@ Tables are joined as follows:
 ```
 python execute_dask_join_scenario.py <left_file_name> <right_file_name>
 ```
+
+
+### PostgreSQL
+
+Tables are created as follows:
+```
+python create_sql_join_scenario <left_row_count> <right_row_count>
+```
+This uses `psycopg2` to create and populate the tables
+
+Tables are joined through `psql` with `\timing on` as follows:
+```
+create table l_to_r as select l.pk, l.l0, l.l1, r.fk, r.r0, r.r1 from <y> as r left join <x> as l on l.pk = r.fk;
+```
+Where y and x are the right and left table names, respectively
